@@ -1,19 +1,28 @@
-let darkmode = localStorage.getItem('darkmode');
-const themeSwith = document.getElementById('theme-switch');
+// Retrieve dark mode state from localStorage
+let darkMode = localStorage.getItem('darkMode');
+const themeSwitch = document.getElementById('theme-switch');
 
-const enableDarkmode = () =>{ 
+// Function to enable dark mode
+const enableDarkMode = () => {
     document.body.classList.add('darkmode');
-    localStorage.setItem('darkmode', 'active')
-}
-const disableDarkmode = () => {
-    document.body.classList.remove('darkmode')
-    localStorage.setItem('darkmode', 'null')
-}
+    localStorage.setItem('darkMode', 'active');
+};
 
-if(darkmode==="active") enableDarkmode()
+// Function to disable dark mode
+const disableDarkMode = () => {
+    document.body.classList.remove('darkmode');
+    localStorage.setItem('darkMode', 'inactive');
+};
 
-themeSwith.addEventListener("click" , () =>
-{   
-    darkmode = localStorage.getItem('darkmode');
-    darkmode!=="active" ? enableDarkmode(): disableDarkmode();
-})
+// Check initial dark mode state
+if (darkMode === 'active') enableDarkMode();
+
+// Toggle dark mode on button click
+themeSwitch.addEventListener('click', () => {
+    darkMode = localStorage.getItem('darkMode');
+    if (darkMode !== 'active') {
+        enableDarkMode();
+    } else {
+        disableDarkMode();
+    }
+});
