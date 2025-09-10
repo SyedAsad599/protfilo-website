@@ -1,28 +1,31 @@
-// Retrieve dark mode state from localStorage
-let darkMode = localStorage.getItem('darkMode');
+
+const darkMode = localStorage.getItem('darkMode');
 const themeSwitch = document.getElementById('theme-switch');
+const menuToggle = document.getElementById('menu-toggle');
+const navbar = document.getElementById('navbar');
+const navLinks = navbar.querySelectorAll('a');
 
-// Function to enable dark mode
-const enableDarkMode = () => {
+// Initialize dark mode
+if (darkMode === 'active') {
     document.body.classList.add('darkmode');
-    localStorage.setItem('darkMode', 'active');
-};
-
-// Function to disable dark mode
-const disableDarkMode = () => {
+} else {
     document.body.classList.remove('darkmode');
-    localStorage.setItem('darkMode', 'inactive');
-};
+}
 
-// Check initial dark mode state
-if (darkMode === 'active') enableDarkMode();
-
-// Toggle dark mode on button click
+// Toggle dark mode
 themeSwitch.addEventListener('click', () => {
-    darkMode = localStorage.getItem('darkMode');
-    if (darkMode !== 'active') {
-        enableDarkMode();
-    } else {
-        disableDarkMode();
-    }
+    document.body.classList.toggle('darkmode');
+    localStorage.setItem('darkMode', document.body.classList.contains('darkmode') ? 'active' : 'inactive');
+});
+
+// Toggle mobile menu
+menuToggle.addEventListener('click', () => {
+    navbar.classList.toggle('active');
+});
+
+// Close menu when a nav link is clicked
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        navbar.classList.remove('active');
+    });
 });
